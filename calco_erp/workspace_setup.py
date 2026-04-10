@@ -136,6 +136,50 @@ QUALITY_WORKSPACE_CHILD_TABLES = (
 )
 
 
+def sanitize_workspace_number_cards(workspace):
+    if not hasattr(workspace, "number_cards"):
+        return False
+
+    valid_number_card_names = {
+        row.number_card_name
+        for row in workspace.number_cards
+        if row.number_card_name and frappe.db.exists("Number Card", row.number_card_name)
+    }
+
+    if len(valid_number_card_names) == len(workspace.number_cards):
+        return False
+
+    workspace.set(
+        "number_cards",
+        [
+            {
+                "label": row.label,
+                "number_card_name": row.number_card_name,
+            }
+            for row in workspace.number_cards
+            if row.number_card_name in valid_number_card_names
+        ],
+    )
+
+    try:
+        content = json.loads(workspace.content or "[]")
+    except Exception:
+        content = []
+
+    filtered_content = []
+    for block in content:
+        if block.get("type") != "number_card":
+            filtered_content.append(block)
+            continue
+
+        number_card_name = (block.get("data") or {}).get("number_card_name")
+        if number_card_name in valid_number_card_names:
+            filtered_content.append(block)
+
+    workspace.content = json.dumps(filtered_content)
+    return True
+
+
 def sync_workspace_ui():
     ensure_module_defs()
 
@@ -294,6 +338,8 @@ def ensure_workspace_page_links():
             )
             changed = True
 
+        changed = sanitize_workspace_number_cards(workspace) or changed
+
         if changed:
             workspace.save(ignore_permissions=True)
 
@@ -326,6 +372,8 @@ def ensure_quality_workspace_layout():
         workspace.set(child_table, [])
         for row in definition.get(child_table, []):
             workspace.append(child_table, row.copy())
+
+    sanitize_workspace_number_cards(workspace)
 
     if workspace.is_new():
         workspace.insert(ignore_permissions=True)
