@@ -1,0 +1,11 @@
+<div class="barcode-label">
+    <div class="barcode-label__title">Batch Barcode Label</div>
+    <div class="barcode-label__row"><strong>Batch:</strong> {{ doc.name }}</div>
+    <div class="barcode-label__row"><strong>Item:</strong> {{ doc.item or "" }}</div>
+    <div class="barcode-label__row"><strong>Manufacturing Date:</strong> {{ doc.manufacturing_date or "" }}</div>
+    <div class="barcode-label__row"><strong>Expiry Date:</strong> {{ doc.expiry_date or "" }}</div>
+    <div class="barcode-label__barcode">
+        {{ frappe.barcode(doc.get("custom_batch_barcode") or doc.name, barcode_format="CODE39", width=2, height=70) }}
+    </div>
+    <div class="barcode-label__text">{{ doc.get("custom_batch_barcode") or doc.name }}</div>
+</div>

@@ -4,3 +4,4 @@ calco_erp.patches.v0_0_3.populate_maintenance_workspace
 calco_erp.patches.v0_0_4.setup_maintenance_master_data
 calco_erp.patches.v0_0_5.fix_machine_master_integration
 calco_erp.patches.v0_0_6.sync_quality_workspace
+calco_erp.patches.v0_0_7.rename_rm_replenishment_plan_to_rm_inventory

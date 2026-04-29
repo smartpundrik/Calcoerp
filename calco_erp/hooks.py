@@ -16,6 +16,8 @@ after_install = "calco_erp.workspace_setup.after_install_setup"
 after_migrate = [
     "calco_erp.branding_setup.ensure_branding_setup",
     "calco_erp.workspace_setup.sync_workspace_ui",
+    "calco_erp.item_setup.ensure_item_setup",
+    "calco_erp.item_group_setup.ensure_item_group_cleanup",
     "calco_erp.calco_customer_approval.sales_order_journey.ensure_sales_order_journey_setup",
     "calco_erp.machine_setup.ensure_machine_tracking_setup",
     "calco_erp.calco_maintenance.machine_master_sync.sync_machine_master_after_migrate",
@@ -37,15 +39,14 @@ scheduler_events = {
 }
 
 doc_events = {
-    "Item": {
-        "validate": "calco_erp.barcode_setup.ensure_item_barcode_on_validate",
-    },
-    "Batch": {
-        "validate": "calco_erp.barcode_setup.ensure_batch_barcode_on_validate",
-    },
+    "Item": {"validate": "calco_erp.barcode_setup.ensure_item_barcode_on_validate"},
+    "Batch": {"validate": "calco_erp.barcode_setup.ensure_batch_barcode_on_validate"},
     "Purchase Receipt": {
         "validate": "calco_erp.rm_batch_setup.ensure_purchase_receipt_batch_numbers",
-        "on_submit": "calco_erp.thermal_label_setup.handle_purchase_receipt_submit",
+        "on_submit": [
+            "calco_erp.calco_purchase.doctype.rm_inward_validation.rm_inward_validation.create_from_purchase_receipt",
+            "calco_erp.thermal_label_setup.handle_purchase_receipt_submit",
+        ],
     },
     "Work Order": {
         "validate": "calco_erp.machine_setup.validate_work_order_machine",
@@ -80,6 +81,8 @@ doc_events = {
 }
 
 doctype_js = {
+    "RM Inventory": "public/js/rm_inventory.js",
+    "RM Outward Validation": "public/js/rm_outward_validation.js",
     "Sales Order": "public/js/sales_order_journey_tracker.js",
     "Purchase Receipt": "public/js/barcode_transaction.js",
     "Stock Entry": "public/js/barcode_transaction.js",

@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: calco_erp
+Version: 0.0.1
+Summary: Calco PolyTechnik Pvt Ltd ERP custom app for ERPNext
+Author: Codex
+Author-email: support@example.com
+Requires-Dist: openpyxl<4,>=3.1
+Dynamic: author
+Dynamic: author-email
+Dynamic: requires-dist
+Dynamic: summary

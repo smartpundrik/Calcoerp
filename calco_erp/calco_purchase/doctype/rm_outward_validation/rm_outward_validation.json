@@ -1,0 +1,125 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "hash",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "email_address",
+  "location",
+  "challan_invoice_no",
+  "rm_code",
+  "rm_batch_no",
+  "rm_quantity",
+  "fg_code",
+  "line_no",
+  "fg_batch_no",
+  "remarks",
+  "po_no",
+  "category"
+ ],
+ "fields": [
+  {
+   "fieldname": "email_address",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Email Address",
+   "options": "Email",
+   "read_only": 1
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Location",
+   "reqd": 1
+  },
+  {
+   "fieldname": "challan_invoice_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Challan/Invoice No."
+  },
+  {
+   "fieldname": "rm_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "RM Code",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rm_batch_no",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "RM Batch No",
+   "options": "Batch",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rm_quantity",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "RM Quantity",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fg_code",
+   "fieldtype": "Data",
+   "label": "FG Code"
+  },
+  {
+   "fieldname": "line_no",
+   "fieldtype": "Data",
+   "label": "Line No."
+  },
+  {
+   "fieldname": "fg_batch_no",
+   "fieldtype": "Data",
+   "label": "FG Batch No"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "po_no",
+   "fieldtype": "Data",
+   "label": "PO No."
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Data",
+   "label": "Category"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "module": "Calco Purchase",
+ "name": "RM Outward Validation",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 0,
+ "search_fields": "location,challan_invoice_no,rm_code,rm_batch_no,fg_code,po_no",
+ "show_name_in_global_search": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "rm_code"
+}

@@ -1,0 +1,34 @@
+<div class="coa-sheet">
+    <div class="coa-title">Certificate of Analysis</div>
+    <div class="coa-subtitle">Calco PolyTechnik Pvt Ltd</div>
+
+    <div class="coa-meta"><strong>COA Record:</strong> {{ doc.name }}</div>
+    <div class="coa-meta"><strong>Final QC Release:</strong> {{ doc.final_qc_release or "" }}</div>
+    <div class="coa-meta"><strong>Item Code:</strong> {{ doc.item_code or "" }}</div>
+    <div class="coa-meta"><strong>Batch No:</strong> {{ doc.batch_no or "" }}</div>
+
+    <table class="coa-table">
+        <tbody>
+            <tr>
+                <th style="width: 30%;">Description</th>
+                <td>{{ doc.description or doc.item_name or "" }}</td>
+            </tr>
+            <tr>
+                <th>Manufacturing Date</th>
+                <td>{{ doc.manufacturing_date or "" }}</td>
+            </tr>
+            <tr>
+                <th>Expiry Date</th>
+                <td>{{ doc.expiry_date or "" }}</td>
+            </tr>
+            <tr>
+                <th>Status</th>
+                <td>{{ doc.status or "Released" }}</td>
+            </tr>
+            <tr>
+                <th>Remarks</th>
+                <td>{{ doc.remarks or "Released against final quality check." }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,209 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "hash",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "item_code",
+  "category",
+  "item_name",
+  "item_details",
+  "uom",
+  "column_break_main",
+  "current_season",
+  "lead_time",
+  "safety_factor",
+  "opening_stock_qty",
+  "transit_quantity",
+  "section_break_consumption",
+  "daily_avg_low",
+  "daily_avg_normal",
+  "daily_avg_peak",
+  "section_break_metrics",
+  "total_inward_qty",
+  "total_outward_qty",
+  "total_available_qty",
+  "max_level",
+  "shortage_qty",
+  "material_request_required",
+  "last_material_request"
+ ],
+ "fields": [
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "SKU Code",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Category",
+   "options": "Item Group",
+   "read_only": 1
+  },
+  {
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "item_details",
+   "fieldtype": "Small Text",
+   "label": "Item Details"
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Normal",
+   "fieldname": "current_season",
+   "fieldtype": "Select",
+   "label": "Current Season",
+   "options": "Low\nNormal\nPeak",
+   "reqd": 1
+  },
+  {
+   "default": "5",
+   "fieldname": "lead_time",
+   "fieldtype": "Float",
+   "label": "Lead Time",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "safety_factor",
+   "fieldtype": "Float",
+   "label": "Safety Factor",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "opening_stock_qty",
+   "fieldtype": "Float",
+   "label": "Opening Stock Quantity"
+  },
+  {
+   "default": "0",
+   "fieldname": "transit_quantity",
+   "fieldtype": "Float",
+   "label": "Transit Quantity"
+  },
+  {
+   "fieldname": "section_break_consumption",
+   "fieldtype": "Section Break",
+   "label": "Daily Avg Consumption"
+  },
+  {
+   "default": "0",
+   "fieldname": "daily_avg_low",
+   "fieldtype": "Float",
+   "label": "Daily Avg Low"
+  },
+  {
+   "default": "0",
+   "fieldname": "daily_avg_normal",
+   "fieldtype": "Float",
+   "label": "Daily Avg Normal"
+  },
+  {
+   "default": "0",
+   "fieldname": "daily_avg_peak",
+   "fieldtype": "Float",
+   "label": "Daily Avg Peak"
+  },
+  {
+   "fieldname": "section_break_metrics",
+   "fieldtype": "Section Break",
+   "label": "Inventory Metrics"
+  },
+  {
+   "fieldname": "total_inward_qty",
+   "fieldtype": "Float",
+   "label": "Total Inward Quantity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_outward_qty",
+   "fieldtype": "Float",
+   "label": "Total Outward Quantity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_available_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Total Available Quantity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "max_level",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Max Level",
+   "read_only": 1
+  },
+  {
+   "fieldname": "shortage_qty",
+   "fieldtype": "Float",
+   "label": "Required Qty",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "material_request_required",
+   "fieldtype": "Check",
+   "label": "Material Request Required",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_material_request",
+   "fieldtype": "Link",
+   "label": "Last Material Request",
+   "options": "Material Request",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "module": "Calco Purchase",
+ "name": "RM Inventory",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 0,
+ "search_fields": "item_code,item_name,category,current_season",
+ "show_name_in_global_search": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "item_code"
+}

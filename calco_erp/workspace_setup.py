@@ -180,6 +180,75 @@ def sanitize_workspace_number_cards(workspace):
     return True
 
 
+def workspace_target_exists(link_type: str | None, link_to: str | None, is_query_report: int | None = 0) -> bool:
+    if not link_type or not link_to:
+        return False
+
+    if link_type == "DocType":
+        return bool(frappe.db.exists("DocType", link_to))
+    if link_type == "Page":
+        return bool(frappe.db.exists("Page", link_to))
+    if link_type == "Report":
+        report_filters = {"name": link_to}
+        if is_query_report:
+            report_filters["report_type"] = "Query Report"
+        return bool(frappe.db.exists("Report", report_filters))
+
+    return True
+
+
+def sanitize_workspace_links_and_shortcuts(workspace):
+    changed = False
+
+    if hasattr(workspace, "links"):
+        valid_links = []
+        for row in workspace.links:
+            if workspace_target_exists(row.link_type, row.link_to, row.is_query_report):
+                valid_links.append(
+                    {
+                        "hidden": row.hidden,
+                        "is_query_report": row.is_query_report,
+                        "label": row.label,
+                        "link_count": row.link_count,
+                        "link_to": row.link_to,
+                        "link_type": row.link_type,
+                        "onboard": row.onboard,
+                        "type": row.type,
+                    }
+                )
+            else:
+                changed = True
+
+        if changed:
+            workspace.set("links", valid_links)
+
+    if hasattr(workspace, "shortcuts"):
+        valid_shortcuts = []
+        shortcuts_changed = False
+        for row in workspace.shortcuts:
+            if row.type == "URL" or workspace_target_exists(row.type, row.link_to):
+                valid_shortcuts.append(
+                    {
+                        "color": row.color,
+                        "doc_view": row.doc_view,
+                        "icon": row.icon,
+                        "label": row.label,
+                        "link_to": row.link_to,
+                        "stats_filter": row.stats_filter,
+                        "type": row.type,
+                        "url": row.url,
+                    }
+                )
+            else:
+                shortcuts_changed = True
+
+        if shortcuts_changed:
+            workspace.set("shortcuts", valid_shortcuts)
+            changed = True
+
+    return changed
+
+
 def sync_workspace_ui():
     ensure_module_defs()
 
@@ -374,6 +443,7 @@ def ensure_quality_workspace_layout():
             workspace.append(child_table, row.copy())
 
     sanitize_workspace_number_cards(workspace)
+    sanitize_workspace_links_and_shortcuts(workspace)
 
     if workspace.is_new():
         workspace.insert(ignore_permissions=True)

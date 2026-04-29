@@ -12,6 +12,19 @@ BATCH_BARCODE_FIELD = "custom_batch_barcode"
 SCAN_BARCODE_FIELD = "custom_scan_barcode"
 PRINT_FORMAT_NAME = "Batch Barcode Label"
 PRINT_FORMAT_MODULE = "Calco Production"
+DEFAULT_BATCH_BARCODE_LABEL_TEMPLATE = """
+<div class="barcode-label">
+    <div class="barcode-label__title">Batch Barcode Label</div>
+    <div class="barcode-label__row"><strong>Batch:</strong> {{ doc.name }}</div>
+    <div class="barcode-label__row"><strong>Item:</strong> {{ doc.item or "" }}</div>
+    <div class="barcode-label__row"><strong>Manufacturing Date:</strong> {{ doc.manufacturing_date or "" }}</div>
+    <div class="barcode-label__row"><strong>Expiry Date:</strong> {{ doc.expiry_date or "" }}</div>
+    <div class="barcode-label__barcode">
+        {{ frappe.barcode(doc.get("custom_batch_barcode") or doc.name, barcode_format="CODE39", width=2, height=70) }}
+    </div>
+    <div class="barcode-label__text">{{ doc.get("custom_batch_barcode") or doc.name }}</div>
+</div>
+""".strip()
 
 
 def encode_for_barcode(value: str) -> str:
@@ -37,6 +50,13 @@ def batch_barcode_value(batch_id: str) -> str:
 
 def template_path() -> Path:
     return Path(__file__).resolve().parent / "templates" / "print_formats" / "batch_barcode_label.html"
+
+
+def get_batch_barcode_label_template() -> str:
+    path = template_path()
+    if path.exists():
+        return path.read_text(encoding="utf-8")
+    return DEFAULT_BATCH_BARCODE_LABEL_TEMPLATE
 
 
 def ensure_barcode_setup():
@@ -136,7 +156,7 @@ def ensure_batch_barcodes():
 
 
 def ensure_batch_barcode_label():
-    html = template_path().read_text(encoding="utf-8")
+    html = get_batch_barcode_label_template()
     if frappe.db.exists("Print Format", PRINT_FORMAT_NAME):
         doc = frappe.get_doc("Print Format", PRINT_FORMAT_NAME)
     else:

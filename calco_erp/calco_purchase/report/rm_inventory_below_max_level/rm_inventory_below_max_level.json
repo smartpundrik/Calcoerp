@@ -1,0 +1,40 @@
+{
+ "add_total_row": 0,
+ "columns": [],
+ "creation": "2026-04-28 00:00:00.000000",
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "idx": 0,
+ "is_standard": "Yes",
+ "modified": "2026-04-28 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Calco Purchase",
+ "name": "RM Inventory Below Max Level",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "query": "select\n    rmi.name as \"RM Inventory:Link/RM Inventory:170\",\n    rmi.item_code as \"Item Code:Link/Item:140\",\n    rmi.item_name as \"Item Name:Data:180\",\n    rmi.category as \"Category:Data:140\",\n    rmi.current_season as \"Season:Data:90\",\n    round(case\n        when rmi.current_season = 'Low' then coalesce(rmi.daily_avg_low, 0)\n        when rmi.current_season = 'Peak' then coalesce(rmi.daily_avg_peak, 0)\n        else coalesce(rmi.daily_avg_normal, 0)\n    end, 3) as \"Daily Average:Float:110\",\n    round(coalesce(rmi.lead_time, 5), 2) as \"Lead Time:Float:90\",\n    round(coalesce(rmi.safety_factor, 1), 2) as \"Safety Factor:Float:100\",\n    round(\n        (case\n            when rmi.current_season = 'Low' then coalesce(rmi.daily_avg_low, 0)\n            when rmi.current_season = 'Peak' then coalesce(rmi.daily_avg_peak, 0)\n            else coalesce(rmi.daily_avg_normal, 0)\n        end) * coalesce(rmi.lead_time, 5) * coalesce(rmi.safety_factor, 1),\n        3\n    ) as \"Max Level:Float:110\",\n    round(coalesce(rmi.total_available_qty, 0), 3) as \"Available Qty:Float:120\",\n    round(coalesce(rmi.transit_quantity, 0), 3) as \"Transit Qty:Float:100\",\n    round(coalesce(rmi.total_available_qty, 0) + coalesce(rmi.transit_quantity, 0), 3) as \"Effective Stock:Float:120\",\n    round(\n        (\n            (case\n                when rmi.current_season = 'Low' then coalesce(rmi.daily_avg_low, 0)\n                when rmi.current_season = 'Peak' then coalesce(rmi.daily_avg_peak, 0)\n                else coalesce(rmi.daily_avg_normal, 0)\n            end) * coalesce(rmi.lead_time, 5) * coalesce(rmi.safety_factor, 1)\n        ) - (coalesce(rmi.total_available_qty, 0) + coalesce(rmi.transit_quantity, 0)),\n        3\n    ) as \"Required Qty:Float:120\"\nfrom `tabRM Inventory` rmi\nwhere rmi.docstatus < 2\n  and (coalesce(rmi.total_available_qty, 0) + coalesce(rmi.transit_quantity, 0)) < (\n        (case\n            when rmi.current_season = 'Low' then coalesce(rmi.daily_avg_low, 0)\n            when rmi.current_season = 'Peak' then coalesce(rmi.daily_avg_peak, 0)\n            else coalesce(rmi.daily_avg_normal, 0)\n        end) * coalesce(rmi.lead_time, 5) * coalesce(rmi.safety_factor, 1)\n  )\norder by\n    (\n        (\n            (case\n                when rmi.current_season = 'Low' then coalesce(rmi.daily_avg_low, 0)\n                when rmi.current_season = 'Peak' then coalesce(rmi.daily_avg_peak, 0)\n                else coalesce(rmi.daily_avg_normal, 0)\n            end) * coalesce(rmi.lead_time, 5) * coalesce(rmi.safety_factor, 1)\n        ) - (coalesce(rmi.total_available_qty, 0) + coalesce(rmi.transit_quantity, 0))\n    ) desc,\n    rmi.modified desc",
+ "ref_doctype": "RM Inventory",
+ "report_name": "RM Inventory Below Max Level",
+ "report_type": "Query Report",
+ "roles": [
+  {
+   "role": "Administrator"
+  },
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Purchase Manager"
+  },
+  {
+   "role": "Purchase User"
+  },
+  {
+   "role": "Stock Manager"
+  },
+  {
+   "role": "Stock User"
+  }
+ ]
+}

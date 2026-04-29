@@ -20,10 +20,53 @@ COA_INLINE_CSS = """
 .coa-table th { background: #f3f3f3; }
 .coa-meta { margin-bottom: 8px; }
 """
+DEFAULT_COA_TEMPLATE = """
+<div class="coa-sheet">
+    <div class="coa-title">Certificate of Analysis</div>
+    <div class="coa-subtitle">Calco PolyTechnik Pvt Ltd</div>
+
+    <div class="coa-meta"><strong>COA Record:</strong> {{ doc.name }}</div>
+    <div class="coa-meta"><strong>Final QC Release:</strong> {{ doc.final_qc_release or "" }}</div>
+    <div class="coa-meta"><strong>Item Code:</strong> {{ doc.item_code or "" }}</div>
+    <div class="coa-meta"><strong>Batch No:</strong> {{ doc.batch_no or "" }}</div>
+
+    <table class="coa-table">
+        <tbody>
+            <tr>
+                <th style="width: 30%;">Description</th>
+                <td>{{ doc.description or doc.item_name or "" }}</td>
+            </tr>
+            <tr>
+                <th>Manufacturing Date</th>
+                <td>{{ doc.manufacturing_date or "" }}</td>
+            </tr>
+            <tr>
+                <th>Expiry Date</th>
+                <td>{{ doc.expiry_date or "" }}</td>
+            </tr>
+            <tr>
+                <th>Status</th>
+                <td>{{ doc.status or "Released" }}</td>
+            </tr>
+            <tr>
+                <th>Remarks</th>
+                <td>{{ doc.remarks or "Released against final quality check." }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+""".strip()
 
 
 def template_path() -> Path:
     return Path(__file__).resolve().parent / "templates" / "print_formats" / "coa_certificate.html"
+
+
+def get_coa_template() -> str:
+    path = template_path()
+    if path.exists():
+        return path.read_text(encoding="utf-8")
+    return DEFAULT_COA_TEMPLATE
 
 
 def ensure_coa_setup():
@@ -32,7 +75,7 @@ def ensure_coa_setup():
 
 
 def ensure_coa_print_format():
-    html = template_path().read_text(encoding="utf-8")
+    html = get_coa_template()
     if frappe.db.exists("Print Format", COA_PRINT_FORMAT):
         doc = frappe.get_doc("Print Format", COA_PRINT_FORMAT)
     else:
@@ -101,7 +144,7 @@ def attach_coa_pdf_to_delivery_note(doc, method=None):
 
 def render_coa_pdf(coa_doc) -> bytes:
     HTML, _CSS = import_weasyprint()
-    body_html = frappe.render_template(template_path().read_text(encoding="utf-8"), {"doc": coa_doc, "frappe": frappe})
+    body_html = frappe.render_template(get_coa_template(), {"doc": coa_doc, "frappe": frappe})
     html = f"""
     <html>
       <head>

@@ -1,7 +1,7 @@
 {
  "app": "calco_erp",
  "charts": [],
- "content": "[{\"id\":\"purchase-header\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Purchase</b></span>\",\"col\":12}}]",
+ "content": "[{\"id\":\"purchase-header\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Purchase</b></span>\",\"col\":12}},{\"id\":\"purchase-rm-header\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>RM Inventory Planning</b></span>\",\"col\":12}},{\"id\":\"purchase-rm-plan-shortcut\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"RM Inventory\",\"col\":4}},{\"id\":\"purchase-inventory-dashboard-shortcut\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Inventory Dashboard\",\"col\":4}},{\"id\":\"purchase-rm-inward-shortcut\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"RM Inward Validation\",\"col\":4}},{\"id\":\"purchase-rm-outward-shortcut\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"RM Outward Validation\",\"col\":4}}]",
  "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
@@ -11,7 +11,48 @@
  "indicator_color": "blue",
  "is_hidden": 0,
  "label": "Purchase",
- "links": [],
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "RM Inventory",
+   "link_count": 0,
+   "link_to": "RM Inventory",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Inventory Dashboard",
+   "link_count": 0,
+   "link_to": "inventory-dashboard",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "RM Inward Validation",
+   "link_count": 0,
+   "link_to": "RM Inward Validation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "RM Outward Validation",
+   "link_count": 0,
+   "link_to": "RM Outward Validation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
  "module": "Calco Purchase",
  "name": "Purchase",
  "number_cards": [],
@@ -20,7 +61,42 @@
  "quick_lists": [],
  "roles": [],
  "sequence_id": 3.0,
- "shortcuts": [],
+ "shortcuts": [
+  {
+   "color": "blue",
+   "doc_view": "List",
+   "icon": "list",
+   "label": "RM Inventory",
+   "link_to": "RM Inventory",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "green",
+   "icon": "dashboard",
+   "label": "Inventory Dashboard",
+   "type": "URL",
+   "url": "/app/inventory-dashboard"
+  },
+  {
+   "color": "orange",
+   "doc_view": "List",
+   "icon": "list",
+   "label": "RM Inward Validation",
+   "link_to": "RM Inward Validation",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "red",
+   "doc_view": "List",
+   "icon": "list",
+   "label": "RM Outward Validation",
+   "link_to": "RM Outward Validation",
+   "stats_filter": "[]",
+   "type": "DocType"
+  }
+ ],
  "title": "Purchase",
  "type": "Workspace"
 }
